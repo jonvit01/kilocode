@@ -10,7 +10,7 @@ import { SetCachedStateField } from "./types"
 import { SectionHeader } from "./SectionHeader"
 import { Section } from "./Section"
 import { AutoApproveToggle } from "./AutoApproveToggle"
-import { MaxRequestsInput } from "./MaxRequestsInput" // kilocode_change
+import { MaxLimitInputs } from "./MaxLimitInputs"
 
 type AutoApproveSettingsProps = HTMLAttributes<HTMLDivElement> & {
 	alwaysAllowReadOnly?: boolean
@@ -31,6 +31,7 @@ type AutoApproveSettingsProps = HTMLAttributes<HTMLDivElement> & {
 	followupAutoApproveTimeoutMs?: number
 	allowedCommands?: string[]
 	allowedMaxRequests?: number | undefined // kilocode_change
+	allowedMaxCost?: number | undefined // kilocode_change
 	showAutoApproveMenu?: boolean // kilocode_change
 	setCachedStateField: SetCachedStateField<
 		| "alwaysAllowReadOnly"
@@ -50,6 +51,7 @@ type AutoApproveSettingsProps = HTMLAttributes<HTMLDivElement> & {
 		| "followupAutoApproveTimeoutMs"
 		| "allowedCommands"
 		| "allowedMaxRequests" // kilocode_change
+		| "allowedMaxCost" // kilocode_change
 		| "showAutoApproveMenu" // kilocode_change
 		| "alwaysAllowUpdateTodoList"
 	>
@@ -74,6 +76,7 @@ export const AutoApproveSettings = ({
 	alwaysAllowUpdateTodoList,
 	allowedCommands,
 	allowedMaxRequests, // kilocode_change
+	allowedMaxCost, // kilocode_change
 	showAutoApproveMenu, // kilocode_change
 	setCachedStateField,
 	...props
@@ -132,9 +135,11 @@ export const AutoApproveSettings = ({
 					onToggle={(key, value) => setCachedStateField(key, value)}
 				/>
 				{/* kilocode_change start */}
-				<MaxRequestsInput
+				<MaxLimitInputs
 					allowedMaxRequests={allowedMaxRequests}
-					onValueChange={(value) => setCachedStateField("allowedMaxRequests", value)}
+					allowedMaxCost={allowedMaxCost}
+					onMaxRequestsChange={(value) => setCachedStateField("allowedMaxRequests", value)}
+					onMaxCostChange={(value) => setCachedStateField("allowedMaxCost", value)}
 				/>
 				{/* kilocode_change end */}
 
